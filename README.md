@@ -35,7 +35,7 @@ To reproduce these exact figures, pass `--snapshot-block 25732506`.
 ## Quick start
 
 ```bash
-git clone https://github.com/<org>/cryptoskulls-census
+git clone https://github.com/alexsslayer/cryptoskulls-census
 cd cryptoskulls-census
 
 python3 -m venv venv
@@ -50,11 +50,11 @@ Python 3.8+. One dependency.
 
 ### Requirements
 
-You need an **archive** endpoint. The census reads account state at historical blocks (`eth_getTransactionCount` at 2019/2021/2023/2025 heights), and pruned nodes don't keep that. Most free public RPCs will fail here; Alchemy, QuickNode, and a self-hosted Erigon all work.
+You need an **archive** endpoint. The census reads account state at historical blocks (`eth_getTransactionCount` at 2019/2021/2023/2025 heights), and pruned nodes don't keep that. Free tiers generally won't serve it — on Alchemy you'll need Pay As You Go enabled. A self-hosted Erigon works too.
 
 ### Cost
 
-A full run is roughly **500,000 compute units** — under $0.25 on Alchemy's pay-as-you-go, and comfortably inside a free plan's monthly allowance. Runtime is 10–30 minutes, bounded by the per-second rate limit rather than by cost.
+A full run is roughly **500,000 compute units** — under $0.25 on Alchemy's pay-as-you-go. Runtime is 10–30 minutes, bounded by the per-second rate limit rather than by cost.
 
 Expect the script to print `429` throttle events. That's normal: it paces itself against your account's real throughput and converges automatically.
 
@@ -143,7 +143,7 @@ The checks worth making, in rough order of how much they'd change the answer:
 4. **Are the burn addresses complete?** They're listed in `BURN_ADDRESSES` near the top. If you think one is missing, open an issue.
 5. **Do the fingerprint families hold up?** `addresses.csv` carries the fingerprint per address. Pick any two sharing one, and compare their bytecode on Etherscan.
 
-Found a methodological problem? Open an issue. Corrections get published — the figures in the article above were already revised down once, when a first pass conflated one year of quiet with seven.
+Found a methodological problem? Open an issue. Corrections get published.
 
 ---
 
