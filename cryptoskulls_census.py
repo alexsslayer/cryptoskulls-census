@@ -507,7 +507,20 @@ def sha256_file(path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Reproducible on-chain liveness census for the CryptoSkulls "
+        "ERC-721 collection.",
+        epilog=(
+            "Requires an Ethereum ARCHIVE endpoint (historical "
+            "eth_getTransactionCount).\n"
+            "Pin --snapshot-block when publishing, so others reproduce your "
+            "exact numbers.\n\n"
+            "Example:\n"
+            "  export ETH_RPC_URL='https://...'\n"
+            "  python3 cryptoskulls_census.py --snapshot-block 25732506"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("--rpc", default=os.environ.get("ETH_RPC_URL"))
     parser.add_argument(
         "--snapshot-block",
